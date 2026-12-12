@@ -116,6 +116,12 @@
       box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
     }
 
+    .btn-serial {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+
     .btn-disconnect {
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
@@ -478,19 +484,22 @@
         <div class="brand-logo">OG</div>
         <div>
           <h1>OryzaGuard</h1>
-          <p>Rice Silo Telemetry, Humidity & Smart Aeration Platform (Live Bluetooth Only)</p>
+          <p>Rice Silo Telemetry, Humidity &amp; Smart Aeration Platform (Live Telemetry Only)</p>
         </div>
       </div>
 
       <div class="controls">
         <div id="connPill" class="conn-pill">
           <span class="conn-dot"></span>
-          <span id="connText">Bluetooth: Disconnected</span>
+          <span id="connText">Disconnected</span>
         </div>
-        <button id="btnConnect" class="btn btn-primary" onclick="connectBluetooth()">
-          <span>⚡</span> Connect Bluetooth
+        <button id="btnSerial" class="btn btn-serial" onclick="connectSerialPort()">
+          <span>🔌</span> Connect COM (HC-05)
         </button>
-        <button id="btnDisconnect" class="btn btn-disconnect" onclick="disconnectBluetooth()" style="display: none;">
+        <button id="btnConnect" class="btn btn-primary" onclick="connectBluetooth()">
+          <span>⚡</span> Connect BLE
+        </button>
+        <button id="btnDisconnect" class="btn btn-disconnect" onclick="disconnectAll()" style="display: none;">
           <span>✕</span> Disconnect
         </button>
         <button class="btn btn-ghost" onclick="clearDisplay()">
@@ -502,7 +511,7 @@
     <section class="grid-top">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Silo Condition Lamps & Action Guidance</span>
+          <span class="card-title">Silo Condition Lamps &amp; Action Guidance</span>
           <span id="levelBadge" class="badge">NO DATA</span>
         </div>
 
@@ -527,7 +536,7 @@
             <div class="bulb"></div>
             <div>
               <div class="lamp-label">HIGH / DANGER</div>
-              <div class="lamp-sub">Alert & Venting</div>
+              <div class="lamp-sub">Alert &amp; Venting</div>
             </div>
           </div>
         </div>
@@ -537,7 +546,7 @@
             <span id="actionTitle" style="color: var(--text-muted);">WAITING FOR LIVE TELEMETRY</span>
             <span id="lastUpdateText" style="color: var(--text-muted); font-size: 0.75rem;">No packets received yet</span>
           </div>
-          <div id="threeLineMessage" class="three-lines">Connect Bluetooth to receive real sensor data from the silo.
+          <div id="threeLineMessage" class="three-lines">Connect COM (HC-05) or BLE to receive real sensor data from the silo.
 No simulated or placeholder readings are shown before real data arrives.
 Once valid telemetry arrives, 3-line guidance for the active state will appear here.</div>
         </div>
@@ -545,7 +554,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Buzzer & Aeration Actuators</span>
+          <span class="card-title">Buzzer &amp; Aeration Actuators</span>
           <span id="humidityClassBadge" class="badge">RH: --</span>
         </div>
 
@@ -570,7 +579,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
         <div class="scenario-banner">
           <div>
             <strong style="color: #f8fafc;">Active Scenario:</strong>
-            <span id="scenarioText">Waiting for Bluetooth connection...</span>
+            <span id="scenarioText">Waiting for connection...</span>
           </div>
           <div id="diffSummary" style="font-family: monospace; color: var(--text-muted);">
             dT: --.-°C | dH: --.-%
@@ -583,7 +592,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       <div class="metric-card">
         <div class="metric-label">INSIDE HUMIDITY (DHT22 — Silo)</div>
         <div id="humInVal" class="metric-value">--.-%</div>
-        <div class="metric-sub">Target safe threshold: ≤ 65.0% RH</div>
+        <div class="metric-sub">Target safe threshold: &le; 60.0% RH</div>
         <div class="progress-bar">
           <div id="humInBar" class="progress-fill"></div>
         </div>
@@ -620,7 +629,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
     <section class="grid-bottom">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Live Silo Trend Graph (Humidity % & Temperature °C)</span>
+          <span class="card-title">Live Silo Trend Graph (Humidity % &amp; Temperature °C)</span>
           <span id="streamStatusText" style="font-size: 0.78rem; color: var(--text-muted);">Idle — no data plotted</span>
         </div>
         <div class="chart-wrap">
@@ -630,10 +639,10 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Bluetooth Serial Monitor</span>
+          <span class="card-title">Serial &amp; Bluetooth Monitor</span>
           <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 0.78rem;" onclick="clearLog()">Clear Log</button>
         </div>
-        <div id="serialLog" class="serial-console">[OryzaGuard] Empty start. Waiting for Bluetooth connection and real incoming packets...
+        <div id="serialLog" class="serial-console">[OryzaGuard] Empty start. Click "Connect COM (HC-05)" to select COM7...
 </div>
         <p style="margin-top: 10px; font-size: 0.76rem; color: var(--text-muted);">
           Expected JSON packet: <code>{"tIn":26.5,"hIn":62.0,"tOut":24.0,"hOut":55.0,"buzzer":0,"fan":0}</code>
@@ -642,7 +651,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
     </section>
 
     <div class="footer-note">
-      OryzaGuard — Rice Silo Smart Monitoring Platform • Real Bluetooth Telemetry Only
+      OryzaGuard — Rice Silo Smart Monitoring Platform • Real Telemetry Only
     </div>
   </div>
 
@@ -744,6 +753,12 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
     let bleCharacteristic = null;
     let bleBuffer = "";
 
+    let serialPort = null;
+    let serialReader = null;
+    let serialPipePromise = null;
+    let serialKeepReading = false;
+    let serialBuffer = "";
+
     function appendLog(line) {
       const el = document.getElementById("serialLog");
       const time = new Date().toLocaleTimeString();
@@ -782,7 +797,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       document.getElementById("actionTitle").textContent = "WAITING FOR LIVE TELEMETRY";
       document.getElementById("actionTitle").style.color = "#94a3b8";
       document.getElementById("threeLineMessage").textContent =
-        "Connect Bluetooth to receive real sensor data from the silo.\nNo simulated or placeholder readings are shown before real data arrives.\nOnce valid telemetry arrives, 3-line guidance for the active state will appear here.";
+        "Connect COM (HC-05) or BLE to receive real sensor data from the silo.\nNo simulated or placeholder readings are shown before real data arrives.\nOnce valid telemetry arrives, 3-line guidance for the active state will appear here.";
 
       document.getElementById("buzzerCard").classList.remove("buzzer-on");
       document.getElementById("fanCard").classList.remove("fan-on");
@@ -791,7 +806,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       document.getElementById("fanStatus").textContent = "--";
       document.getElementById("fanStatus").style.color = "#94a3b8";
 
-      document.getElementById("scenarioText").textContent = "Waiting for Bluetooth connection...";
+      document.getElementById("scenarioText").textContent = "Waiting for connection...";
       document.getElementById("diffSummary").textContent = "dT: --.-°C | dH: --.-%";
       document.getElementById("lastUpdateText").textContent = "No packets received yet";
       document.getElementById("streamStatusText").textContent = "Idle — no data plotted";
@@ -809,17 +824,60 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
     function setConnectionUI(connected, labelText) {
       const pill = document.getElementById("connPill");
       const btnConnect = document.getElementById("btnConnect");
+      const btnSerial = document.getElementById("btnSerial");
       const btnDisconnect = document.getElementById("btnDisconnect");
 
       document.getElementById("connText").textContent = labelText;
       if (connected) {
         pill.classList.add("connected");
         btnConnect.style.display = "none";
+        btnSerial.style.display = "none";
         btnDisconnect.style.display = "inline-flex";
       } else {
         pill.classList.remove("connected");
         btnConnect.style.display = "inline-flex";
+        btnSerial.style.display = "inline-flex";
         btnDisconnect.style.display = "none";
+      }
+    }
+
+    async function connectSerialPort() {
+      if (!("serial" in navigator)) {
+        appendLog("Web Serial is not supported in this browser. Use Chrome or Edge.");
+        return;
+      }
+
+      try {
+        appendLog("Opening COM port selector (choose COM7 for HC-05)...");
+        serialPort = await navigator.serial.requestPort();
+        await serialPort.open({ baudRate: 9600 });
+
+        serialKeepReading = true;
+        setConnectionUI(true, "Connected: HC-05 Serial");
+        appendLog("COM port opened at 9600 baud — waiting for live JSON packets...");
+
+        const textDecoder = new TextDecoderStream();
+        serialPipePromise = serialPort.readable.pipeTo(textDecoder.writable).catch(() => {});
+        serialReader = textDecoder.readable.getReader();
+
+        while (serialKeepReading) {
+          const { value, done } = await serialReader.read();
+          if (done) break;
+          if (value) {
+            serialBuffer += value;
+            const lines = serialBuffer.split(/\r?\n/);
+            serialBuffer = lines.pop() || "";
+            for (const rawLine of lines) {
+              const trimmed = rawLine.trim();
+              if (!trimmed) continue;
+              appendLog(trimmed);
+              parseRealTelemetry(trimmed);
+            }
+          }
+        }
+      } catch (err) {
+        appendLog(`Serial COM error: ${err.message}`);
+        await disconnectAll();
       }
     }
 
@@ -828,12 +886,12 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
 
     async function connectBluetooth() {
       if (!navigator.bluetooth) {
-        appendLog("Web Bluetooth requires Chrome or Edge over HTTPS or localhost.");
+        appendLog("Web Bluetooth requires Chrome or Edge over HTTPS.");
         return;
       }
 
       try {
-        appendLog("Requesting Bluetooth device...");
+        appendLog("Requesting BLE device...");
         bleDevice = await navigator.bluetooth.requestDevice({
           acceptAllDevices: true,
           optionalServices: [
@@ -844,8 +902,8 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
         });
 
         bleDevice.addEventListener("gattserverdisconnected", () => {
-          setConnectionUI(false, "Bluetooth: Disconnected");
-          appendLog("Bluetooth disconnected.");
+          setConnectionUI(false, "Disconnected");
+          appendLog("BLE disconnected.");
         });
 
         const server = await bleDevice.gatt.connect();
@@ -869,17 +927,17 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
         }
 
         if (!notifyChar) {
-          throw new Error("No notify/serial characteristic found on this Bluetooth device.");
+          throw new Error("No notify/serial characteristic found on this BLE device.");
         }
 
         bleCharacteristic = notifyChar;
         await bleCharacteristic.startNotifications();
         bleCharacteristic.addEventListener("characteristicvaluechanged", handleBleNotification);
 
-        setConnectionUI(true, `Connected: ${bleDevice.name || "BT Serial"}`);
-        appendLog(`Connected to "${bleDevice.name || "Bluetooth Device"}" — waiting for real packets.`);
+        setConnectionUI(true, `Connected: ${bleDevice.name || "BLE"}`);
+        appendLog(`Connected to "${bleDevice.name || "BLE Device"}" — waiting for real packets.`);
       } catch (err) {
-        appendLog(`Bluetooth connection failed: ${err.message}`);
+        appendLog(`BLE connection note: ${err.message}`);
       }
     }
 
@@ -898,20 +956,37 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       }
     }
 
-    async function disconnectBluetooth() {
+    async function disconnectAll() {
+      serialKeepReading = false;
+      try {
+        if (serialReader) {
+          await serialReader.cancel().catch(() => {});
+          serialReader.releaseLock();
+          serialReader = null;
+        }
+        if (serialPipePromise) {
+          await serialPipePromise;
+          serialPipePromise = null;
+        }
+        if (serialPort) {
+          await serialPort.close().catch(() => {});
+          serialPort = null;
+        }
+      } catch (_) {}
+
       try {
         if (bleCharacteristic) {
-          await bleCharacteristic.stopNotifications();
+          await bleCharacteristic.stopNotifications().catch(() => {});
           bleCharacteristic.removeEventListener("characteristicvaluechanged", handleBleNotification);
           bleCharacteristic = null;
         }
         if (bleDevice && bleDevice.gatt.connected) {
           bleDevice.gatt.disconnect();
         }
-      } catch (e) {
-        appendLog(`Disconnect note: ${e.message}`);
-      }
-      setConnectionUI(false, "Bluetooth: Disconnected");
+      } catch (_) {}
+
+      setConnectionUI(false, "Disconnected");
+      appendLog("Disconnected.");
     }
 
     function isPlausibleReading(tIn, hIn, tOut, hOut) {
@@ -961,7 +1036,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
         const mHOut = line.match(/(?:hOut|Hum(?:idity)?\s*Out|OUTSIDE.*?Humidity)[:=\s]+(-?\d+(?:\.\d+)?)/i);
 
         if (!mTIn || !mHIn || !mTOut || !mHOut) {
-          return; // Non-telemetry line (headers/dividers)
+          return;
         }
 
         const tIn = parseFloat(mTIn[1]);
@@ -994,49 +1069,38 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       const dTemp = +(data.tIn - data.tOut).toFixed(1);
       const dHum = +(data.hIn - data.hOut).toFixed(1);
 
-      const isHighDanger =
-        dHum >= 5.0 ||
-        (data.hIn >= 75.0 && dHum > 0.5) ||
-        (dTemp >= 3.0 && dHum > 1.0);
+      const isCritical =
+        data.tIn >= 30.0 ||
+        data.hIn >= 70.0 ||
+        (dHum >= 5.0 && (data.tIn > 25.0 || data.hIn > 60.0)) ||
+        (dTemp >= 3.0 && data.hIn > 60.0);
 
-      const isMedium =
-        !isHighDanger &&
-        ((dHum > 1.0 && dHum < 5.0) ||
-          (data.hIn > 65.0 && data.hIn <= 75.0) ||
-          (dTemp >= 2.0 && data.hIn <= 65.0));
+      const isWarning =
+        !isCritical &&
+        (data.tIn > 25.0 ||
+          data.hIn > 60.0 ||
+          (dHum > 1.0 && (data.tIn >= 25.0 || data.hIn >= 60.0)));
 
       let level = "normal";
       let fanOn = data.fan !== null ? data.fan : false;
       let buzzerOn = data.buzzer !== null ? data.buzzer : false;
       let scenario = data.scenario;
 
-      if (isHighDanger) {
+      if (isCritical) {
         level = "high";
         if (data.fan === null) fanOn = true;
         if (data.buzzer === null) buzzerOn = true;
-        if (!scenario) {
-          scenario = dHum >= 5.0
-            ? "S6: HIGH HUMIDITY SURGE INSIDE -> FAN & ALARM ON"
-            : "S5: DANGER (High Temp & High Humidity Inside) -> FAN & ALARM ON";
-        }
-      } else if (isMedium) {
+        if (!scenario) scenario = "CRITICAL (>=30°C or >=70% RH) -> FAN & ALARM ON";
+      } else if (isWarning) {
         level = "medium";
         if (data.fan === null) fanOn = true;
         if (data.buzzer === null) buzzerOn = false;
-        if (!scenario) {
-          scenario = dTemp >= 2.0 && data.hIn <= 65.0
-            ? "S4: MEDIUM / TEMP WARMING INSIDE -> FAN ON"
-            : "S3: MEDIUM / SLIGHTLY ELEVATED HUMIDITY INSIDE -> FAN ON";
-        }
+        if (!scenario) scenario = "WARNING (>25°C or >60% RH) -> FAN ON";
       } else {
         level = "normal";
         if (data.fan === null) fanOn = false;
         if (data.buzzer === null) buzzerOn = false;
-        if (!scenario) {
-          scenario = data.tIn < data.tOut
-            ? "S2: COOLER INSIDE THAN AMBIENT (Safe)"
-            : "S1: NORMAL / OPTIMAL SILO CONDITIONS";
-        }
+        if (!scenario) scenario = "NORMAL (<=25°C & <=60% RH)";
       }
 
       document.getElementById("lampGreen").classList.toggle("active", level === "normal");
@@ -1071,16 +1135,16 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       }
 
       const rhBadge = document.getElementById("humidityClassBadge");
-      if (data.hIn <= 65.0) {
-        rhBadge.textContent = "RH: NORMAL (≤65%)";
+      if (data.hIn <= 60.0) {
+        rhBadge.textContent = "RH: NORMAL (≤60%)";
         rhBadge.style.background = "rgba(34,197,94,0.16)";
         rhBadge.style.color = "#86efac";
-      } else if (data.hIn <= 75.0) {
-        rhBadge.textContent = "RH: MEDIUM";
+      } else if (data.hIn < 70.0) {
+        rhBadge.textContent = "RH: WARNING (>60%)";
         rhBadge.style.background = "rgba(234,179,8,0.18)";
         rhBadge.style.color = "#fde047";
       } else {
-        rhBadge.textContent = "RH: HIGH";
+        rhBadge.textContent = "RH: CRITICAL (≥70%)";
         rhBadge.style.background = "rgba(239,68,68,0.22)";
         rhBadge.style.color = "#fca5a5";
       }
