@@ -8,13 +8,11 @@
   <style>
     :root {
       --bg-dark: #090d16;
-      --bg-card: rgba(17, 24, 39, 0.82);
-      --bg-card-2: rgba(15, 23, 42, 0.92);
+      --bg-card: rgba(17, 24, 39, 0.84);
+      --bg-card-2: rgba(15, 23, 42, 0.94);
       --border: rgba(148, 163, 184, 0.16);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --accent: #10b981;
-      --accent-2: #38bdf8;
       --green: #22c55e;
       --yellow: #eab308;
       --red: #ef4444;
@@ -30,9 +28,8 @@
     body {
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14), transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(234, 179, 8, 0.08), transparent 45%),
+        radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.12), transparent 38%),
         var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
@@ -45,7 +42,6 @@
       margin: 0 auto;
     }
 
-    /* Top Header */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -77,13 +73,11 @@
       font-weight: 800;
       font-size: 1.15rem;
       color: #041019;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
     }
 
     .brand h1 {
       font-size: 1.35rem;
       font-weight: 750;
-      letter-spacing: -0.02em;
     }
 
     .brand p {
@@ -109,7 +103,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .btn:active {
@@ -122,20 +116,10 @@
       box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
     }
 
-    .btn-primary:hover {
-      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.45);
-    }
-
     .btn-disconnect {
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .btn-secondary {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
     .btn-ghost {
@@ -174,7 +158,6 @@
       border-color: rgba(34, 197, 94, 0.4);
     }
 
-    /* Status & Beacon Grid */
     .grid-top {
       display: grid;
       grid-template-columns: 1.25fr 1fr;
@@ -195,7 +178,6 @@
       border-radius: 20px;
       padding: 22px;
       box-shadow: var(--shadow);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .card-header {
@@ -203,6 +185,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 16px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .card-title {
@@ -218,10 +202,10 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
     }
 
-    /* Signal Lamps */
     .lamps-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -237,7 +221,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      opacity: 0.42;
+      opacity: 0.35;
       transition: all 0.25s ease;
     }
 
@@ -276,16 +260,10 @@
     .lamp-red.active {
       border-color: rgba(239, 68, 68, 0.7);
       box-shadow: 0 0 28px rgba(239, 68, 68, 0.28);
-      animation: dangerPulse 1s infinite;
     }
     .lamp-red.active .bulb {
       background: var(--red);
       box-shadow: 0 0 20px var(--red), 0 0 38px rgba(239, 68, 68, 0.85);
-    }
-
-    @keyframes dangerPulse {
-      0%, 100% { box-shadow: 0 0 24px rgba(239, 68, 68, 0.25); }
-      50% { box-shadow: 0 0 36px rgba(239, 68, 68, 0.55); }
     }
 
     .lamp-label {
@@ -298,19 +276,17 @@
       color: var(--text-muted);
     }
 
-    /* 3-Line Action Message Box */
     .action-box {
       background: rgba(2, 6, 23, 0.72);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--green);
+      border-left: 5px solid #475569;
       border-radius: 16px;
       padding: 16px 18px;
+      min-height: 118px;
     }
 
-    .action-box.medium {
-      border-left-color: var(--yellow);
-    }
-
+    .action-box.normal { border-left-color: var(--green); }
+    .action-box.medium { border-left-color: var(--yellow); }
     .action-box.high {
       border-left-color: var(--red);
       background: rgba(69, 10, 10, 0.28);
@@ -325,16 +301,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .three-lines {
-      font-size: 0.96rem;
-      color: #f1f5f9;
+      font-size: 0.95rem;
+      color: #cbd5e1;
       white-space: pre-line;
       font-weight: 500;
     }
 
-    /* Actuators (Buzzer & Fan) */
     .actuators-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -350,24 +327,17 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .actuator-card.buzzer-on {
       border-color: rgba(239, 68, 68, 0.75);
       background: rgba(127, 29, 29, 0.28);
-      animation: buzzerShake 0.55s infinite;
     }
 
     .actuator-card.fan-on {
       border-color: rgba(56, 189, 248, 0.55);
       background: rgba(14, 116, 144, 0.18);
-    }
-
-    @keyframes buzzerShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-2px); }
-      75% { transform: translateX(2px); }
     }
 
     .actuator-name {
@@ -378,8 +348,9 @@
     }
 
     .actuator-state {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
+      color: #94a3b8;
     }
 
     .scenario-banner {
@@ -396,7 +367,6 @@
       flex-wrap: wrap;
     }
 
-    /* Telemetry Readings Grid */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -436,11 +406,12 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       margin-bottom: 6px;
+      color: #e2e8f0;
     }
 
     .metric-sub {
       font-size: 0.82rem;
-      color: #cbd5e1;
+      color: var(--text-muted);
     }
 
     .progress-bar {
@@ -455,11 +426,11 @@
     .progress-fill {
       height: 100%;
       border-radius: 999px;
+      width: 0%;
       background: linear-gradient(90deg, #10b981, #38bdf8);
-      transition: width 0.35s ease, background 0.35s ease;
+      transition: width 0.35s ease;
     }
 
-    /* Chart & Serial Log Grid */
     .grid-bottom {
       display: grid;
       grid-template-columns: 1.5fr 1fr;
@@ -483,35 +454,13 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
-      height: 255px;
+      height: 265px;
       overflow-y: auto;
       font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
       font-size: 0.78rem;
       color: #a7f3d0;
       white-space: pre-wrap;
       word-break: break-word;
-    }
-
-    .sim-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .sim-btn {
-      font-size: 0.76rem;
-      padding: 6px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.75);
-      color: #e2e8f0;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .sim-btn:hover {
-      background: rgba(51, 65, 85, 0.95);
     }
 
     .footer-note {
@@ -524,13 +473,12 @@
 </head>
 <body>
   <div class="container">
-    <!-- Header & Bluetooth Controls -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo">OG</div>
         <div>
           <h1>OryzaGuard</h1>
-          <p>Rice Silo Telemetry, Humidity & Smart Aeration Platform (STM32 + Bluetooth Serial)</p>
+          <p>Rice Silo Telemetry, Humidity & Smart Aeration Platform (Live Bluetooth Only)</p>
         </div>
       </div>
 
@@ -545,24 +493,21 @@
         <button id="btnDisconnect" class="btn btn-disconnect" onclick="disconnectBluetooth()" style="display: none;">
           <span>✕</span> Disconnect
         </button>
-        <button id="btnSim" class="btn btn-secondary" onclick="toggleDemoMode()">
-          <span>▶</span> Demo Stream
+        <button class="btn btn-ghost" onclick="clearDisplay()">
+          <span>↺</span> Reset View
         </button>
       </div>
     </header>
 
-    <!-- Top Status Lamps + 3-Line Guidance & Actuators -->
     <section class="grid-top">
       <div class="card">
         <div class="card-header">
           <span class="card-title">Silo Condition Lamps & Action Guidance</span>
-          <span id="levelBadge" class="badge" style="background: rgba(34,197,94,0.18); color: #86efac;">
-            NORMAL
-          </span>
+          <span id="levelBadge" class="badge">NO DATA</span>
         </div>
 
         <div class="lamps-row">
-          <div id="lampGreen" class="lamp-box lamp-green active">
+          <div id="lampGreen" class="lamp-box lamp-green">
             <div class="bulb"></div>
             <div>
               <div class="lamp-label">NORMAL</div>
@@ -589,35 +534,35 @@
 
         <div id="actionBox" class="action-box">
           <div class="action-heading">
-            <span id="actionTitle" style="color: #86efac;">NORMAL CONDITION — RECOMMENDED ACTION (3 LINES)</span>
-            <span id="lastUpdateText" style="color: var(--text-muted); font-size: 0.75rem;">Waiting for data...</span>
+            <span id="actionTitle" style="color: var(--text-muted);">WAITING FOR LIVE TELEMETRY</span>
+            <span id="lastUpdateText" style="color: var(--text-muted); font-size: 0.75rem;">No packets received yet</span>
           </div>
-          <div id="threeLineMessage" class="three-lines"></div>
+          <div id="threeLineMessage" class="three-lines">Connect Bluetooth to receive real sensor data from the silo.
+No simulated or placeholder readings are shown before real data arrives.
+Once valid telemetry arrives, 3-line guidance for the active state will appear here.</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <span class="card-title">Buzzer & Aeration Actuators</span>
-          <span id="humidityClassBadge" class="badge" style="background: rgba(56,189,248,0.16); color: #7dd3fc;">
-            RH: NORMAL
-          </span>
+          <span id="humidityClassBadge" class="badge">RH: --</span>
         </div>
 
         <div class="actuators-grid">
           <div id="buzzerCard" class="actuator-card">
             <div class="actuator-name">🔊 Buzzer Alarm</div>
-            <div id="buzzerStatus" class="actuator-state" style="color: #94a3b8;">OFF (SILENT)</div>
+            <div id="buzzerStatus" class="actuator-state">--</div>
             <div id="buzzerDetail" style="font-size: 0.78rem; color: var(--text-muted);">
-              Activates during HIGH / DANGER alerts
+              Awaiting live device state
             </div>
           </div>
 
           <div id="fanCard" class="actuator-card">
             <div class="actuator-name">🌀 Silo Fan</div>
-            <div id="fanStatus" class="actuator-state" style="color: #94a3b8;">OFF</div>
+            <div id="fanStatus" class="actuator-state">--</div>
             <div id="fanDetail" style="font-size: 0.78rem; color: var(--text-muted);">
-              Runs in MEDIUM & HIGH until cleared
+              Awaiting live device state
             </div>
           </div>
         </div>
@@ -625,66 +570,58 @@
         <div class="scenario-banner">
           <div>
             <strong style="color: #f8fafc;">Active Scenario:</strong>
-            <span id="scenarioText">S1: NORMAL / OPTIMAL SILO CONDITIONS</span>
+            <span id="scenarioText">Waiting for Bluetooth connection...</span>
           </div>
-          <div id="diffSummary" style="font-family: monospace; color: #7dd3fc;">
-            dT: +0.0°C | dH: +0.0%
+          <div id="diffSummary" style="font-family: monospace; color: var(--text-muted);">
+            dT: --.-°C | dH: --.-%
           </div>
-        </div>
-
-        <div class="sim-bar" title="Quickly test states in browser">
-          <button class="sim-btn" onclick="injectPreset('normal')">Test Normal</button>
-          <button class="sim-btn" onclick="injectPreset('medium')">Test Medium</button>
-          <button class="sim-btn" onclick="injectPreset('high')">Test High + Buzzer</button>
         </div>
       </div>
     </section>
 
-    <!-- 4 Key Telemetry Cards -->
     <section class="metrics-grid">
       <div class="metric-card">
         <div class="metric-label">INSIDE HUMIDITY (DHT22 — Silo)</div>
-        <div id="humInVal" class="metric-value" style="color: #38bdf8;">--.-%</div>
-        <div id="humInSub" class="metric-sub">Target safe threshold: ≤ 65.0% RH</div>
+        <div id="humInVal" class="metric-value">--.-%</div>
+        <div class="metric-sub">Target safe threshold: ≤ 65.0% RH</div>
         <div class="progress-bar">
-          <div id="humInBar" class="progress-fill" style="width: 0%;"></div>
+          <div id="humInBar" class="progress-fill"></div>
         </div>
       </div>
 
       <div class="metric-card">
         <div class="metric-label">OUTSIDE HUMIDITY (DHT11 — Ambient)</div>
-        <div id="humOutVal" class="metric-value" style="color: #a78bfa;">--.-%</div>
-        <div id="humOutSub" class="metric-sub">Ambient reference for aeration check</div>
+        <div id="humOutVal" class="metric-value">--.-%</div>
+        <div class="metric-sub">Ambient reference for aeration check</div>
         <div class="progress-bar">
-          <div id="humOutBar" class="progress-fill" style="width: 0%; background: linear-gradient(90deg, #8b5cf6, #38bdf8);"></div>
+          <div id="humOutBar" class="progress-fill" style="background: linear-gradient(90deg, #8b5cf6, #38bdf8);"></div>
         </div>
       </div>
 
       <div class="metric-card">
         <div class="metric-label">INSIDE TEMPERATURE (DHT22 — Silo)</div>
-        <div id="tempInVal" class="metric-value" style="color: #fbbf24;">--.-°C</div>
-        <div id="tempInSub" class="metric-sub">Grain mass thermal status</div>
+        <div id="tempInVal" class="metric-value">--.-°C</div>
+        <div class="metric-sub">Grain mass thermal status</div>
         <div class="progress-bar">
-          <div id="tempInBar" class="progress-fill" style="width: 0%; background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);"></div>
+          <div id="tempInBar" class="progress-fill" style="background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);"></div>
         </div>
       </div>
 
       <div class="metric-card">
         <div class="metric-label">OUTSIDE TEMPERATURE (DHT11 — Ambient)</div>
-        <div id="tempOutVal" class="metric-value" style="color: #34d399;">--.-°C</div>
-        <div id="tempOutSub" class="metric-sub">External air temperature</div>
+        <div id="tempOutVal" class="metric-value">--.-°C</div>
+        <div class="metric-sub">External air temperature</div>
         <div class="progress-bar">
-          <div id="tempOutBar" class="progress-fill" style="width: 0%; background: linear-gradient(90deg, #10b981, #38bdf8);"></div>
+          <div id="tempOutBar" class="progress-fill" style="background: linear-gradient(90deg, #10b981, #38bdf8);"></div>
         </div>
       </div>
     </section>
 
-    <!-- Live Chart + Bluetooth Serial Stream -->
     <section class="grid-bottom">
       <div class="card">
         <div class="card-header">
           <span class="card-title">Live Silo Trend Graph (Humidity % & Temperature °C)</span>
-          <span style="font-size: 0.78rem; color: var(--text-muted);">Real-time stream</span>
+          <span id="streamStatusText" style="font-size: 0.78rem; color: var(--text-muted);">Idle — no data plotted</span>
         </div>
         <div class="chart-wrap">
           <canvas id="siloChart"></canvas>
@@ -694,23 +631,22 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title">Bluetooth Serial Monitor</span>
-          <button class="sim-btn" onclick="clearLog()">Clear</button>
+          <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 0.78rem;" onclick="clearLog()">Clear Log</button>
         </div>
-        <div id="serialLog" class="serial-console">[OryzaGuard] Ready. Click "Connect Bluetooth" or "Demo Stream".
+        <div id="serialLog" class="serial-console">[OryzaGuard] Empty start. Waiting for Bluetooth connection and real incoming packets...
 </div>
         <p style="margin-top: 10px; font-size: 0.76rem; color: var(--text-muted);">
-          Supports JSON lines like <code>{"tIn":26.5,"hIn":62.0,"tOut":24.0,"hOut":55.0,"buzzer":0,"fan":0}</code> or key-value/text telemetry from STM32.
+          Expected JSON packet: <code>{"tIn":26.5,"hIn":62.0,"tOut":24.0,"hOut":55.0,"buzzer":0,"fan":0}</code>
         </p>
       </div>
     </section>
 
     <div class="footer-note">
-      OryzaGuard — Rice Silo Smart Monitoring Platform • Web Bluetooth + Live Analytics
+      OryzaGuard — Rice Silo Smart Monitoring Platform • Real Bluetooth Telemetry Only
     </div>
   </div>
 
   <script>
-    // 3-Line English Guidance Messages per Condition
     const MESSAGES_3_LINES = {
       normal: [
         "1. Rice moisture and silo microclimate are within a safe, stable operating range.",
@@ -731,8 +667,7 @@
       ].join("\n")
     };
 
-    // Chart.js Setup
-    const maxPoints = 25;
+    const maxPoints = 30;
     const chartLabels = [];
     const humInSeries = [];
     const humOutSeries = [];
@@ -759,7 +694,6 @@
             label: "Outside Humidity (% RH)",
             data: humOutSeries,
             borderColor: "#a78bfa",
-            backgroundColor: "transparent",
             borderWidth: 2,
             borderDash: [5, 4],
             tension: 0.35,
@@ -769,7 +703,6 @@
             label: "Inside Temp (°C)",
             data: tempInSeries,
             borderColor: "#f59e0b",
-            backgroundColor: "transparent",
             borderWidth: 2.2,
             tension: 0.35,
             pointRadius: 2
@@ -778,7 +711,6 @@
             label: "Outside Temp (°C)",
             data: tempOutSeries,
             borderColor: "#10b981",
-            backgroundColor: "transparent",
             borderWidth: 2,
             tension: 0.35,
             pointRadius: 2
@@ -788,12 +720,10 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        animation: { duration: 250 },
+        animation: { duration: 200 },
         interaction: { mode: "index", intersect: false },
         plugins: {
-          legend: {
-            labels: { color: "#cbd5e1", font: { size: 12 } }
-          }
+          legend: { labels: { color: "#cbd5e1", font: { size: 12 } } }
         },
         scales: {
           x: {
@@ -810,11 +740,9 @@
       }
     });
 
-    // Bluetooth State
     let bleDevice = null;
     let bleCharacteristic = null;
     let bleBuffer = "";
-    let demoTimer = null;
 
     function appendLog(line) {
       const el = document.getElementById("serialLog");
@@ -825,6 +753,57 @@
 
     function clearLog() {
       document.getElementById("serialLog").textContent = "";
+    }
+
+    function clearDisplay() {
+      chartLabels.length = 0;
+      humInSeries.length = 0;
+      humOutSeries.length = 0;
+      tempInSeries.length = 0;
+      tempOutSeries.length = 0;
+      siloChart.update();
+
+      document.getElementById("lampGreen").classList.remove("active");
+      document.getElementById("lampYellow").classList.remove("active");
+      document.getElementById("lampRed").classList.remove("active");
+
+      const badge = document.getElementById("levelBadge");
+      badge.textContent = "NO DATA";
+      badge.style.background = "rgba(148, 163, 184, 0.14)";
+      badge.style.color = "#94a3b8";
+
+      const rhBadge = document.getElementById("humidityClassBadge");
+      rhBadge.textContent = "RH: --";
+      rhBadge.style.background = "rgba(148, 163, 184, 0.14)";
+      rhBadge.style.color = "#94a3b8";
+
+      const actionBox = document.getElementById("actionBox");
+      actionBox.classList.remove("normal", "medium", "high");
+      document.getElementById("actionTitle").textContent = "WAITING FOR LIVE TELEMETRY";
+      document.getElementById("actionTitle").style.color = "#94a3b8";
+      document.getElementById("threeLineMessage").textContent =
+        "Connect Bluetooth to receive real sensor data from the silo.\nNo simulated or placeholder readings are shown before real data arrives.\nOnce valid telemetry arrives, 3-line guidance for the active state will appear here.";
+
+      document.getElementById("buzzerCard").classList.remove("buzzer-on");
+      document.getElementById("fanCard").classList.remove("fan-on");
+      document.getElementById("buzzerStatus").textContent = "--";
+      document.getElementById("buzzerStatus").style.color = "#94a3b8";
+      document.getElementById("fanStatus").textContent = "--";
+      document.getElementById("fanStatus").style.color = "#94a3b8";
+
+      document.getElementById("scenarioText").textContent = "Waiting for Bluetooth connection...";
+      document.getElementById("diffSummary").textContent = "dT: --.-°C | dH: --.-%";
+      document.getElementById("lastUpdateText").textContent = "No packets received yet";
+      document.getElementById("streamStatusText").textContent = "Idle — no data plotted";
+
+      document.getElementById("humInVal").textContent = "--.-%";
+      document.getElementById("humOutVal").textContent = "--.-%";
+      document.getElementById("tempInVal").textContent = "--.-°C";
+      document.getElementById("tempOutVal").textContent = "--.-°C";
+      document.getElementById("humInBar").style.width = "0%";
+      document.getElementById("humOutBar").style.width = "0%";
+      document.getElementById("tempInBar").style.width = "0%";
+      document.getElementById("tempOutBar").style.width = "0%";
     }
 
     function setConnectionUI(connected, labelText) {
@@ -844,16 +823,12 @@
       }
     }
 
-    // Standard Nordic UART Service (NUS) + HM-10/MLT-BT05 common UUIDs
     const NUS_SERVICE_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
-    const NUS_RX_UUID      = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
     const NUS_TX_UUID      = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
 
     async function connectBluetooth() {
-      stopDemoMode();
       if (!navigator.bluetooth) {
-        appendLog("Web Bluetooth is not supported in this browser. Use Chrome or Edge over HTTPS/localhost.");
-        alert("Please use Google Chrome or Microsoft Edge on a supported device.");
+        appendLog("Web Bluetooth requires Chrome or Edge over HTTPS or localhost.");
         return;
       }
 
@@ -870,13 +845,12 @@
 
         bleDevice.addEventListener("gattserverdisconnected", () => {
           setConnectionUI(false, "Bluetooth: Disconnected");
-          appendLog("Bluetooth device disconnected.");
+          appendLog("Bluetooth disconnected.");
         });
 
         const server = await bleDevice.gatt.connect();
         let notifyChar = null;
 
-        // Try Nordic UART first, then FFE0/FFE1 UART modules
         try {
           const service = await server.getPrimaryService(NUS_SERVICE_UUID);
           notifyChar = await service.getCharacteristic(NUS_TX_UUID);
@@ -895,7 +869,7 @@
         }
 
         if (!notifyChar) {
-          throw new Error("No notify/serial characteristic found on this Bluetooth module.");
+          throw new Error("No notify/serial characteristic found on this Bluetooth device.");
         }
 
         bleCharacteristic = notifyChar;
@@ -903,16 +877,15 @@
         bleCharacteristic.addEventListener("characteristicvaluechanged", handleBleNotification);
 
         setConnectionUI(true, `Connected: ${bleDevice.name || "BT Serial"}`);
-        appendLog(`Connected to "${bleDevice.name || "Bluetooth Device"}" — streaming live.`);
+        appendLog(`Connected to "${bleDevice.name || "Bluetooth Device"}" — waiting for real packets.`);
       } catch (err) {
-        appendLog(`Bluetooth error: ${err.message}`);
+        appendLog(`Bluetooth connection failed: ${err.message}`);
       }
     }
 
     function handleBleNotification(event) {
       const decoder = new TextDecoder("utf-8");
-      const chunk = decoder.decode(event.target.value, { stream: true });
-      bleBuffer += chunk;
+      bleBuffer += decoder.decode(event.target.value, { stream: true });
 
       const lines = bleBuffer.split(/\r?\n/);
       bleBuffer = lines.pop() || "";
@@ -921,7 +894,7 @@
         const trimmed = rawLine.trim();
         if (!trimmed) continue;
         appendLog(trimmed);
-        parseAndApplyTelemetry(trimmed);
+        parseRealTelemetry(trimmed);
       }
     }
 
@@ -941,68 +914,85 @@
       setConnectionUI(false, "Bluetooth: Disconnected");
     }
 
-    // Parse JSON or text lines from STM32
-    let latestState = {
-      tIn: 25.0,
-      hIn: 58.0,
-      tOut: 24.0,
-      hOut: 55.0,
-      buzzer: false,
-      fan: false,
-      scenario: "S1: NORMAL / OPTIMAL SILO CONDITIONS"
-    };
+    function isPlausibleReading(tIn, hIn, tOut, hOut) {
+      return (
+        Number.isFinite(tIn) && Number.isFinite(hIn) &&
+        Number.isFinite(tOut) && Number.isFinite(hOut) &&
+        hIn >= 0 && hIn <= 100 &&
+        hOut >= 0 && hOut <= 100 &&
+        tIn >= -40 && tIn <= 85 &&
+        tOut >= -40 && tOut <= 85
+      );
+    }
 
-    function parseAndApplyTelemetry(line) {
-      let updated = false;
+    function parseRealTelemetry(line) {
+      let parsed = null;
 
-      // 1) Try JSON format first
       if (line.startsWith("{") && line.endsWith("}")) {
         try {
           const obj = JSON.parse(line);
-          if (typeof obj.tIn === "number") latestState.tIn = obj.tIn;
-          if (typeof obj.hIn === "number") latestState.hIn = obj.hIn;
-          if (typeof obj.tOut === "number") latestState.tOut = obj.tOut;
-          if (typeof obj.hOut === "number") latestState.hOut = obj.hOut;
-          if (obj.buzzer !== undefined) latestState.buzzer = Boolean(obj.buzzer);
-          if (obj.fan !== undefined) latestState.fan = Boolean(obj.fan);
-          if (typeof obj.scenario === "string") latestState.scenario = obj.scenario;
-          updated = true;
-        } catch (_) {}
-      }
+          const tIn = Number(obj.tIn);
+          const hIn = Number(obj.hIn);
+          const tOut = Number(obj.tOut);
+          const hOut = Number(obj.hOut);
 
-      // 2) Fallback: parse key=value or text patterns
-      if (!updated) {
+          if (!isPlausibleReading(tIn, hIn, tOut, hOut)) {
+            appendLog("[REJECTED] Out-of-range or NaN sensor values in JSON packet.");
+            return;
+          }
+
+          parsed = {
+            tIn,
+            hIn,
+            tOut,
+            hOut,
+            buzzer: obj.buzzer !== undefined ? Boolean(Number(obj.buzzer) || obj.buzzer === true) : null,
+            fan: obj.fan !== undefined ? Boolean(Number(obj.fan) || obj.fan === true) : null,
+            scenario: typeof obj.scenario === "string" ? obj.scenario : null
+          };
+        } catch (_) {
+          appendLog("[REJECTED] Malformed JSON line.");
+          return;
+        }
+      } else {
         const mTIn = line.match(/(?:tIn|Temp\s*In|INSIDE.*?Temp)[:=\s]+(-?\d+(?:\.\d+)?)/i);
         const mHIn = line.match(/(?:hIn|Hum(?:idity)?\s*In|INSIDE.*?Humidity)[:=\s]+(-?\d+(?:\.\d+)?)/i);
         const mTOut = line.match(/(?:tOut|Temp\s*Out|OUTSIDE.*?Temp)[:=\s]+(-?\d+(?:\.\d+)?)/i);
         const mHOut = line.match(/(?:hOut|Hum(?:idity)?\s*Out|OUTSIDE.*?Humidity)[:=\s]+(-?\d+(?:\.\d+)?)/i);
-        const mBuzzer = line.match(/Buzzer[:=\s]+(ON|1|TRUE|BEEPING)/i);
-        const mFan = line.match(/Fan[:=\s]+(ON|1|TRUE)/i);
 
-        if (mTIn) { latestState.tIn = parseFloat(mTIn[1]); updated = true; }
-        if (mHIn) { latestState.hIn = parseFloat(mHIn[1]); updated = true; }
-        if (mTOut) { latestState.tOut = parseFloat(mTOut[1]); updated = true; }
-        if (mHOut) { latestState.hOut = parseFloat(mHOut[1]); updated = true; }
-        if (mBuzzer) { latestState.buzzer = true; updated = true; }
-        if (line.match(/Buzzer[:=\s]+(OFF|0|FALSE)/i)) { latestState.buzzer = false; updated = true; }
-        if (mFan) { latestState.fan = true; updated = true; }
-        if (line.match(/Fan[:=\s]+(OFF|0|FALSE)/i)) { latestState.fan = false; updated = true; }
+        if (!mTIn || !mHIn || !mTOut || !mHOut) {
+          return; // Non-telemetry line (headers/dividers)
+        }
+
+        const tIn = parseFloat(mTIn[1]);
+        const hIn = parseFloat(mHIn[1]);
+        const tOut = parseFloat(mTOut[1]);
+        const hOut = parseFloat(mHOut[1]);
+
+        if (!isPlausibleReading(tIn, hIn, tOut, hOut)) {
+          appendLog("[REJECTED] Out-of-range or NaN sensor values in text line.");
+          return;
+        }
+
+        let buzzer = null;
+        if (/Buzzer[:=\s]+(ON|1|TRUE|BEEPING)/i.test(line)) buzzer = true;
+        else if (/Buzzer[:=\s]+(OFF|0|FALSE)/i.test(line)) buzzer = false;
+
+        let fan = null;
+        if (/Fan[:=\s]+(ON|1|TRUE)/i.test(line)) fan = true;
+        else if (/Fan[:=\s]+(OFF|0|FALSE)/i.test(line)) fan = false;
+
+        parsed = { tIn, hIn, tOut, hOut, buzzer, fan, scenario: null };
       }
 
-      if (updated) {
-        evaluateAndRender(latestState);
+      if (parsed) {
+        renderValidTelemetry(parsed);
       }
     }
 
-    function evaluateAndRender(data) {
+    function renderValidTelemetry(data) {
       const dTemp = +(data.tIn - data.tOut).toFixed(1);
       const dHum = +(data.hIn - data.hOut).toFixed(1);
-
-      // Classify Condition Level: 'normal' | 'medium' | 'high'
-      let level = "normal";
-      let scenario = data.scenario;
-      let fanOn = data.fan;
-      let buzzerOn = data.buzzer;
 
       const isHighDanger =
         dHum >= 5.0 ||
@@ -1015,51 +1005,50 @@
           (data.hIn > 65.0 && data.hIn <= 75.0) ||
           (dTemp >= 2.0 && data.hIn <= 65.0));
 
+      let level = "normal";
+      let fanOn = data.fan !== null ? data.fan : false;
+      let buzzerOn = data.buzzer !== null ? data.buzzer : false;
+      let scenario = data.scenario;
+
       if (isHighDanger) {
         level = "high";
-        fanOn = true;
-        buzzerOn = data.buzzer !== undefined ? (data.buzzer || true) : true;
-        if (!data.scenario) {
+        if (data.fan === null) fanOn = true;
+        if (data.buzzer === null) buzzerOn = true;
+        if (!scenario) {
           scenario = dHum >= 5.0
             ? "S6: HIGH HUMIDITY SURGE INSIDE -> FAN & ALARM ON"
             : "S5: DANGER (High Temp & High Humidity Inside) -> FAN & ALARM ON";
         }
       } else if (isMedium) {
         level = "medium";
-        fanOn = true;
-        buzzerOn = false;
-        if (!data.scenario) {
+        if (data.fan === null) fanOn = true;
+        if (data.buzzer === null) buzzerOn = false;
+        if (!scenario) {
           scenario = dTemp >= 2.0 && data.hIn <= 65.0
             ? "S4: MEDIUM / TEMP WARMING INSIDE -> FAN ON"
             : "S3: MEDIUM / SLIGHTLY ELEVATED HUMIDITY INSIDE -> FAN ON";
         }
       } else {
         level = "normal";
-        fanOn = false;
-        buzzerOn = false;
-        if (!data.scenario) {
+        if (data.fan === null) fanOn = false;
+        if (data.buzzer === null) buzzerOn = false;
+        if (!scenario) {
           scenario = data.tIn < data.tOut
             ? "S2: COOLER INSIDE THAN AMBIENT (Safe)"
             : "S1: NORMAL / OPTIMAL SILO CONDITIONS";
         }
       }
 
-      // Lamps
-      const lampGreen = document.getElementById("lampGreen");
-      const lampYellow = document.getElementById("lampYellow");
-      const lampRed = document.getElementById("lampRed");
-      lampGreen.classList.toggle("active", level === "normal");
-      lampYellow.classList.toggle("active", level === "medium");
-      lampRed.classList.toggle("active", level === "high");
+      document.getElementById("lampGreen").classList.toggle("active", level === "normal");
+      document.getElementById("lampYellow").classList.toggle("active", level === "medium");
+      document.getElementById("lampRed").classList.toggle("active", level === "high");
 
-      // Level Badge & 3-Line Message Box
       const badge = document.getElementById("levelBadge");
       const actionBox = document.getElementById("actionBox");
       const actionTitle = document.getElementById("actionTitle");
-      const msgEl = document.getElementById("threeLineMessage");
-
-      actionBox.classList.remove("medium", "high");
-      msgEl.textContent = MESSAGES_3_LINES[level];
+      actionBox.classList.remove("normal", "medium", "high");
+      actionBox.classList.add(level);
+      document.getElementById("threeLineMessage").textContent = MESSAGES_3_LINES[level];
 
       if (level === "normal") {
         badge.textContent = "NORMAL";
@@ -1071,19 +1060,16 @@
         badge.textContent = "MEDIUM";
         badge.style.background = "rgba(234,179,8,0.2)";
         badge.style.color = "#fde047";
-        actionBox.classList.add("medium");
         actionTitle.textContent = "MEDIUM CONDITION — SILO GUIDANCE (3 LINES)";
         actionTitle.style.color = "#fde047";
       } else {
         badge.textContent = "HIGH / DANGER";
         badge.style.background = "rgba(239,68,68,0.24)";
         badge.style.color = "#fca5a5";
-        actionBox.classList.add("high");
         actionTitle.textContent = "HIGH / DANGER ALERT — SILO GUIDANCE (3 LINES)";
         actionTitle.style.color = "#fca5a5";
       }
 
-      // Humidity Classification Badge
       const rhBadge = document.getElementById("humidityClassBadge");
       if (data.hIn <= 65.0) {
         rhBadge.textContent = "RH: NORMAL (≤65%)";
@@ -1099,34 +1085,22 @@
         rhBadge.style.color = "#fca5a5";
       }
 
-      // Buzzer & Fan Cards
       const buzzerCard = document.getElementById("buzzerCard");
       const buzzerStatus = document.getElementById("buzzerStatus");
       buzzerCard.classList.toggle("buzzer-on", buzzerOn);
-      if (buzzerOn) {
-        buzzerStatus.textContent = "ACTIVE / BEEPING";
-        buzzerStatus.style.color = "#fca5a5";
-      } else {
-        buzzerStatus.textContent = "OFF (SILENT)";
-        buzzerStatus.style.color = "#94a3b8";
-      }
+      buzzerStatus.textContent = buzzerOn ? "ACTIVE / BEEPING" : "OFF (SILENT)";
+      buzzerStatus.style.color = buzzerOn ? "#fca5a5" : "#94a3b8";
 
       const fanCard = document.getElementById("fanCard");
       const fanStatus = document.getElementById("fanStatus");
       fanCard.classList.toggle("fan-on", fanOn);
-      if (fanOn) {
-        fanStatus.textContent = "ON (RUNNING)";
-        fanStatus.style.color = "#7dd3fc";
-      } else {
-        fanStatus.textContent = "OFF";
-        fanStatus.style.color = "#94a3b8";
-      }
+      fanStatus.textContent = fanOn ? "ON (RUNNING)" : "OFF";
+      fanStatus.style.color = fanOn ? "#7dd3fc" : "#94a3b8";
 
       document.getElementById("scenarioText").textContent = scenario;
       document.getElementById("diffSummary").textContent =
         `dT: ${dTemp >= 0 ? "+" : ""}${dTemp.toFixed(1)}°C | dH: ${dHum >= 0 ? "+" : ""}${dHum.toFixed(1)}%`;
 
-      // Telemetry Cards
       document.getElementById("humInVal").textContent = `${data.hIn.toFixed(1)}%`;
       document.getElementById("humOutVal").textContent = `${data.hOut.toFixed(1)}%`;
       document.getElementById("tempInVal").textContent = `${data.tIn.toFixed(1)}°C`;
@@ -1137,9 +1111,10 @@
       document.getElementById("tempInBar").style.width = `${Math.max(0, Math.min(100, (data.tIn / 50) * 100))}%`;
       document.getElementById("tempOutBar").style.width = `${Math.max(0, Math.min(100, (data.tOut / 50) * 100))}%`;
 
-      document.getElementById("lastUpdateText").textContent = `Updated: ${new Date().toLocaleTimeString()}`;
+      const nowTime = new Date().toLocaleTimeString();
+      document.getElementById("lastUpdateText").textContent = `Live packet: ${nowTime}`;
+      document.getElementById("streamStatusText").textContent = `Recording live (${chartLabels.length + 1} pts)`;
 
-      // Push point to live chart
       const label = new Date().toLocaleTimeString([], { hour12: false, minute: "2-digit", second: "2-digit" });
       chartLabels.push(label);
       humInSeries.push(data.hIn);
@@ -1157,63 +1132,7 @@
       siloChart.update();
     }
 
-    // Demo / Presets for testing without hardware
-    function injectPreset(mode) {
-      if (mode === "normal") {
-        latestState = { tIn: 23.4, hIn: 56.0, tOut: 24.1, hOut: 58.0, buzzer: false, fan: false };
-      } else if (mode === "medium") {
-        latestState = { tIn: 25.2, hIn: 68.5, tOut: 23.5, hOut: 62.0, buzzer: false, fan: true };
-      } else if (mode === "high") {
-        latestState = { tIn: 29.8, hIn: 81.4, tOut: 22.5, hOut: 49.0, buzzer: true, fan: true };
-      }
-      const payload = JSON.stringify(latestState);
-      appendLog(payload);
-      parseAndApplyTelemetry(payload);
-    }
-
-    function toggleDemoMode() {
-      const btn = document.getElementById("btnSim");
-      if (demoTimer) {
-        stopDemoMode();
-        return;
-      }
-      disconnectBluetooth();
-      btn.textContent = "⏹ Stop Demo";
-      appendLog("Demo Stream started.");
-
-      let step = 0;
-      const presets = ["normal", "normal", "medium", "medium", "high", "high", "medium", "normal"];
-      injectPreset(presets[step % presets.length]);
-
-      demoTimer = setInterval(() => {
-        step++;
-        const base = presets[step % presets.length];
-        const jitterH = +(Math.random() * 2.4 - 1.2).toFixed(1);
-        const jitterT = +(Math.random() * 1.0 - 0.5).toFixed(1);
-
-        if (base === "normal") {
-          latestState = { tIn: +(23.5 + jitterT).toFixed(1), hIn: +(55.0 + jitterH).toFixed(1), tOut: 24.0, hOut: 57.0, buzzer: false, fan: false };
-        } else if (base === "medium") {
-          latestState = { tIn: +(25.5 + jitterT).toFixed(1), hIn: +(68.0 + jitterH).toFixed(1), tOut: 23.5, hOut: 61.0, buzzer: false, fan: true };
-        } else {
-          latestState = { tIn: +(30.0 + jitterT).toFixed(1), hIn: +(82.0 + jitterH).toFixed(1), tOut: 22.0, hOut: 48.0, buzzer: true, fan: true };
-        }
-        const raw = JSON.stringify(latestState);
-        appendLog(raw);
-        parseAndApplyTelemetry(raw);
-      }, 2200);
-    }
-
-    function stopDemoMode() {
-      if (demoTimer) {
-        clearInterval(demoTimer);
-        demoTimer = null;
-      }
-      document.getElementById("btnSim").innerHTML = '<span>▶</span> Demo Stream';
-    }
-
-    // Initial render
-    evaluateAndRender(latestState);
+    clearDisplay();
   </script>
 </body>
 </html>
