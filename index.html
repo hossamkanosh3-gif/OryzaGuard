@@ -16,6 +16,7 @@
       --green: #22c55e;
       --yellow: #eab308;
       --red: #ef4444;
+      --blue: #38bdf8;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
@@ -103,7 +104,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn:active {
@@ -325,6 +326,12 @@
       margin-bottom: 14px;
     }
 
+    @media (max-width: 620px) {
+      .actuators-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .actuator-card {
       background: var(--bg-card-2);
       border: 1px solid var(--border);
@@ -351,12 +358,76 @@
       color: var(--text-muted);
       font-weight: 700;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mode-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .mode-pill.manual {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     .actuator-state {
       font-size: 1.2rem;
       font-weight: 800;
       color: #94a3b8;
+    }
+
+    .fan-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .fan-btn {
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.75);
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .fan-btn:hover {
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(51, 65, 85, 0.85);
+    }
+
+    .fan-btn.active-on {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(16, 185, 129, 0.24));
+      border-color: rgba(56, 189, 248, 0.75);
+      color: #e0f2fe;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+    }
+
+    .fan-btn.active-off {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+    }
+
+    .fan-btn.active-auto {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.6);
+      color: #bbf7d0;
     }
 
     .scenario-banner {
@@ -484,7 +555,7 @@
         <div class="brand-logo">OG</div>
         <div>
           <h1>OryzaGuard</h1>
-          <p>Rice Silo Telemetry, Humidity &amp; Smart Aeration Platform (Live Telemetry Only)</p>
+          <p>Rice Silo Telemetry, Humidity & Smart Aeration Platform (Live Telemetry Only)</p>
         </div>
       </div>
 
@@ -511,7 +582,7 @@
     <section class="grid-top">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Silo Condition Lamps &amp; Action Guidance</span>
+          <span class="card-title">Silo Condition Lamps & Action Guidance</span>
           <span id="levelBadge" class="badge">NO DATA</span>
         </div>
 
@@ -536,7 +607,7 @@
             <div class="bulb"></div>
             <div>
               <div class="lamp-label">HIGH / DANGER</div>
-              <div class="lamp-sub">Alert &amp; Venting</div>
+              <div class="lamp-sub">Alert & Venting</div>
             </div>
           </div>
         </div>
@@ -554,13 +625,16 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Buzzer &amp; Aeration Actuators</span>
+          <span class="card-title">Buzzer & Aeration Actuators</span>
           <span id="humidityClassBadge" class="badge">RH: --</span>
         </div>
 
         <div class="actuators-grid">
           <div id="buzzerCard" class="actuator-card">
-            <div class="actuator-name">🔊 Buzzer Alarm</div>
+            <div class="actuator-name">
+              <span>🔊 Buzzer Alarm</span>
+              <span class="mode-pill">AUTO</span>
+            </div>
             <div id="buzzerStatus" class="actuator-state">--</div>
             <div id="buzzerDetail" style="font-size: 0.78rem; color: var(--text-muted);">
               Awaiting live device state
@@ -568,10 +642,24 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
           </div>
 
           <div id="fanCard" class="actuator-card">
-            <div class="actuator-name">🌀 Silo Fan</div>
+            <div class="actuator-name">
+              <span>🌀 Silo Fan</span>
+              <span id="fanModeBadge" class="mode-pill active-auto">AUTO</span>
+            </div>
             <div id="fanStatus" class="actuator-state">--</div>
             <div id="fanDetail" style="font-size: 0.78rem; color: var(--text-muted);">
               Awaiting live device state
+            </div>
+            <div class="fan-controls">
+              <button id="btnFanOn" type="button" class="fan-btn" onclick="setFanOverride('ON')">
+                ▶ Fan ON
+              </button>
+              <button id="btnFanOff" type="button" class="fan-btn" onclick="setFanOverride('OFF')">
+                ⏹ Fan OFF
+              </button>
+              <button id="btnFanAuto" type="button" class="fan-btn active-auto" onclick="setFanOverride('AUTO')">
+                ⟳ Auto
+              </button>
             </div>
           </div>
         </div>
@@ -592,7 +680,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       <div class="metric-card">
         <div class="metric-label">INSIDE HUMIDITY (DHT22 — Silo)</div>
         <div id="humInVal" class="metric-value">--.-%</div>
-        <div class="metric-sub">Target safe threshold: &le; 60.0% RH</div>
+        <div class="metric-sub">Target safe threshold: ≤ 60.0% RH</div>
         <div class="progress-bar">
           <div id="humInBar" class="progress-fill"></div>
         </div>
@@ -629,7 +717,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
     <section class="grid-bottom">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Live Silo Trend Graph (Humidity % &amp; Temperature °C)</span>
+          <span class="card-title">Live Silo Trend Graph (Humidity % & Temperature °C)</span>
           <span id="streamStatusText" style="font-size: 0.78rem; color: var(--text-muted);">Idle — no data plotted</span>
         </div>
         <div class="chart-wrap">
@@ -639,7 +727,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Serial &amp; Bluetooth Monitor</span>
+          <span class="card-title">Serial & Bluetooth Monitor</span>
           <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 0.78rem;" onclick="clearLog()">Clear Log</button>
         </div>
         <div id="serialLog" class="serial-console">[OryzaGuard] Empty start. Click "Connect COM (HC-05)" to select COM7...
@@ -759,6 +847,10 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
     let serialKeepReading = false;
     let serialBuffer = "";
 
+    // "AUTO" | "ON" | "OFF"
+    let manualFanMode = "AUTO";
+    let lastTelemetryData = null;
+
     function appendLog(line) {
       const el = document.getElementById("serialLog");
       const time = new Date().toLocaleTimeString();
@@ -770,7 +862,86 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       document.getElementById("serialLog").textContent = "";
     }
 
+    function updateFanButtonsUI(effectiveFanOn) {
+      const btnOn = document.getElementById("btnFanOn");
+      const btnOff = document.getElementById("btnFanOff");
+      const btnAuto = document.getElementById("btnFanAuto");
+      const badge = document.getElementById("fanModeBadge");
+      const detail = document.getElementById("fanDetail");
+
+      btnOn.classList.toggle("active-on", manualFanMode === "ON");
+      btnOff.classList.toggle("active-off", manualFanMode === "OFF");
+      btnAuto.classList.toggle("active-auto", manualFanMode === "AUTO");
+
+      if (manualFanMode === "ON") {
+        badge.textContent = "MANUAL ON";
+        badge.className = "mode-pill manual";
+        detail.textContent = "Manual override: forced ON";
+      } else if (manualFanMode === "OFF") {
+        badge.textContent = "MANUAL OFF";
+        badge.className = "mode-pill manual";
+        detail.textContent = "Manual override: forced OFF";
+      } else {
+        badge.textContent = "AUTO";
+        badge.className = "mode-pill";
+        detail.textContent = effectiveFanOn ? "Auto aeration active" : "Auto standby";
+      }
+    }
+
+    async function setFanOverride(mode) {
+      manualFanMode = mode;
+      const cmd = mode === "ON" ? "FAN:ON" : mode === "OFF" ? "FAN:OFF" : "FAN:AUTO";
+
+      if (lastTelemetryData) {
+        renderValidTelemetry(lastTelemetryData);
+      } else {
+        const fanCard = document.getElementById("fanCard");
+        const fanStatus = document.getElementById("fanStatus");
+        if (mode === "ON") {
+          fanCard.classList.add("fan-on");
+          fanStatus.textContent = "ON (MANUAL)";
+          fanStatus.style.color = "#7dd3fc";
+        } else if (mode === "OFF") {
+          fanCard.classList.remove("fan-on");
+          fanStatus.textContent = "OFF (MANUAL)";
+          fanStatus.style.color = "#fca5a5";
+        } else {
+          fanCard.classList.remove("fan-on");
+          fanStatus.textContent = "--";
+          fanStatus.style.color = "#94a3b8";
+        }
+        updateFanButtonsUI(mode === "ON");
+      }
+
+      const payload = cmd + "\n";
+      try {
+        if (serialPort && serialPort.writable) {
+          const writer = serialPort.writable.getWriter();
+          await writer.write(new TextEncoder().encode(payload));
+          writer.releaseLock();
+          appendLog(`[TX -> COM7] ${cmd}`);
+          return;
+        }
+
+        if (bleDevice && bleDevice.gatt.connected) {
+          const server = bleDevice.gatt;
+          const service = await server.getPrimaryService(NUS_SERVICE_UUID);
+          const rxChar = await service.getCharacteristic("6e400002-b5a3-f393-e0a9-e50e24dcca9e");
+          await rxChar.writeValue(new TextEncoder().encode(payload));
+          appendLog(`[TX -> BLE] ${cmd}`);
+          return;
+        }
+
+        appendLog(`[LOCAL] Fan mode set to ${mode} (connect COM7 or BLE to send ${cmd} to STM32).`);
+      } catch (err) {
+        appendLog(`[TX ERROR] ${err.message}`);
+      }
+    }
+
     function clearDisplay() {
+      lastTelemetryData = null;
+      manualFanMode = "AUTO";
+
       chartLabels.length = 0;
       humInSeries.length = 0;
       humOutSeries.length = 0;
@@ -805,6 +976,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       document.getElementById("buzzerStatus").style.color = "#94a3b8";
       document.getElementById("fanStatus").textContent = "--";
       document.getElementById("fanStatus").style.color = "#94a3b8";
+      updateFanButtonsUI(false);
 
       document.getElementById("scenarioText").textContent = "Waiting for connection...";
       document.getElementById("diffSummary").textContent = "dT: --.-°C | dH: --.-%";
@@ -1061,11 +1233,13 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       }
 
       if (parsed) {
-        renderValidTelemetry(parsed);
+        renderValidTelemetry(parsed, true);
       }
     }
 
-    function renderValidTelemetry(data) {
+    function renderValidTelemetry(data, appendChartPoint = false) {
+      lastTelemetryData = data;
+
       const dTemp = +(data.tIn - data.tOut).toFixed(1);
       const dHum = +(data.hIn - data.hOut).toFixed(1);
 
@@ -1101,6 +1275,12 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
         if (data.fan === null) fanOn = false;
         if (data.buzzer === null) buzzerOn = false;
         if (!scenario) scenario = "NORMAL (<=25°C & <=60% RH)";
+      }
+
+      if (manualFanMode === "ON") {
+        fanOn = true;
+      } else if (manualFanMode === "OFF") {
+        fanOn = false;
       }
 
       document.getElementById("lampGreen").classList.toggle("active", level === "normal");
@@ -1160,6 +1340,7 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
       fanCard.classList.toggle("fan-on", fanOn);
       fanStatus.textContent = fanOn ? "ON (RUNNING)" : "OFF";
       fanStatus.style.color = fanOn ? "#7dd3fc" : "#94a3b8";
+      updateFanButtonsUI(fanOn);
 
       document.getElementById("scenarioText").textContent = scenario;
       document.getElementById("diffSummary").textContent =
@@ -1177,23 +1358,25 @@ Once valid telemetry arrives, 3-line guidance for the active state will appear h
 
       const nowTime = new Date().toLocaleTimeString();
       document.getElementById("lastUpdateText").textContent = `Live packet: ${nowTime}`;
-      document.getElementById("streamStatusText").textContent = `Recording live (${chartLabels.length + 1} pts)`;
+      document.getElementById("streamStatusText").textContent = `Recording live (${chartLabels.length + (appendChartPoint ? 1 : 0)} pts)`;
 
-      const label = new Date().toLocaleTimeString([], { hour12: false, minute: "2-digit", second: "2-digit" });
-      chartLabels.push(label);
-      humInSeries.push(data.hIn);
-      humOutSeries.push(data.hOut);
-      tempInSeries.push(data.tIn);
-      tempOutSeries.push(data.tOut);
+      if (appendChartPoint) {
+        const label = new Date().toLocaleTimeString([], { hour12: false, minute: "2-digit", second: "2-digit" });
+        chartLabels.push(label);
+        humInSeries.push(data.hIn);
+        humOutSeries.push(data.hOut);
+        tempInSeries.push(data.tIn);
+        tempOutSeries.push(data.tOut);
 
-      if (chartLabels.length > maxPoints) {
-        chartLabels.shift();
-        humInSeries.shift();
-        humOutSeries.shift();
-        tempInSeries.shift();
-        tempOutSeries.shift();
+        if (chartLabels.length > maxPoints) {
+          chartLabels.shift();
+          humInSeries.shift();
+          humOutSeries.shift();
+          tempInSeries.shift();
+          tempOutSeries.shift();
+        }
+        siloChart.update();
       }
-      siloChart.update();
     }
 
     clearDisplay();
